@@ -1,21 +1,44 @@
 {
-  "name": "Competitor patent filing alerts (Google Patents via Apify)",
+  "name": "Competitor Google Patents Monitor: Priority Triage & Slack Digest (Apify)",
   "nodes": [
     {
       "parameters": {
-        "content": "## Competitor Google Patents Monitor (Only New)\n\nMonitors competitor patent filings across **US, EP, and WO** daily and posts only newly published patents to Slack.\n\n### Setup\n1. Set n8n environment variables (or replace inline): `APIFY_TOKEN` and `SLACK_WEBHOOK_URL`.\n2. Edit `assignees` / `searchQueries` in **Run Google Patents Monitor**.\n3. Because `onlyNew: true` persists seen publication numbers in a named Apify KV store, days with zero new filings cost **$0** in event fees (no start fee).\n\nActor docs: https://apify.com/kesar_chen/google-patents-monitor",
-        "height": 300,
-        "width": 680,
+        "content": "## 1. Overview & Setup\n\nMonitors new **US, EP, and WO** competitor patent filings daily via Google Patents, scores each filing by technical priority, sends immediate Slack alerts for high-priority filings, and rolls routine filings into a single daily digest.\n\n### Prerequisites\n- **Apify API token** stored as environment variable `APIFY_TOKEN` (free Apify plan includes $5/mo credit; quiet days with 0 new filings cost **$0** thanks to `onlyNew: true`).\n- **Slack incoming webhook URL** stored as environment variable `SLACK_WEBHOOK_URL`.\n\n### Quick Start\n1. Open **Configure Watchlist** and edit `assignees`, `countries`, and `highPriorityKeywords`.\n2. Click **Test Workflow Manually** to run a baseline check.\n3. Activate the workflow for automated daily checks.\n\nActor page: https://apify.com/kesar_chen/google-patents-monitor",
+        "height": 380,
+        "width": 520,
         "color": 4
       },
-      "id": "sticky-overview",
-      "name": "Setup & How It Works",
+      "id": "sticky-1",
+      "name": "Sticky Note — Setup",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [
-        0,
-        -340
-      ]
+      "position": [-120, -420]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Incremental Fetch & Priority Scoring\n\n- **Fetch New Competitor Patents** calls `kesar_chen~google-patents-monitor` with `onlyNew: true` and `enrichDetails: true` (extracting full Independent Claim 1, claim count, CPC codes, legal status, and PDF link).\n- **Keep Only Patent Records** filters out the run `summary` row.\n- **Score Patent Priority & Format Brief** flags filings matching your priority keywords or having ≥ 15 claims as `HIGH` priority.",
+        "height": 260,
+        "width": 620,
+        "color": 5
+      },
+      "id": "sticky-2",
+      "name": "Sticky Note — Fetch & Score",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [440, -300]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Smart Routing (Instant Alert vs Daily Digest)\n\n- **High-Priority branch (top):** Sends an immediate Slack alert with Independent Claim 1 excerpt, CPC codes, and direct PDF link.\n- **Routine branch (bottom):** Aggregates lower-priority filings into a single clean daily summary so your Slack channel stays noise-free.",
+        "height": 240,
+        "width": 560,
+        "color": 6
+      },
+      "id": "sticky-3",
+      "name": "Sticky Note — Routing",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [1120, -280]
     },
     {
       "parameters": {
@@ -23,19 +46,69 @@
           "interval": [
             {
               "field": "days",
-              "daysInterval": 1
+              "daysInterval": 1,
+              "triggerAtHour": 9
             }
           ]
         }
       },
-      "id": "p1",
-      "name": "Daily check",
+      "id": "n-schedule",
+      "name": "Daily Patent Watch (09:00)",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [
-        0,
-        0
-      ]
+      "position": [-80, 40]
+    },
+    {
+      "parameters": {},
+      "id": "n-manual",
+      "name": "Test Workflow Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-80, 220]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-assignees",
+              "name": "assignees",
+              "value": "NVIDIA Corporation, OpenAI",
+              "type": "string"
+            },
+            {
+              "id": "cfg-countries",
+              "name": "countries",
+              "value": "US, EP, WO",
+              "type": "string"
+            },
+            {
+              "id": "cfg-keywords",
+              "name": "highPriorityKeywords",
+              "value": "transformer, inference, quantization, accelerator, agent",
+              "type": "string"
+            },
+            {
+              "id": "cfg-max",
+              "name": "maxPatents",
+              "value": 20,
+              "type": "number"
+            },
+            {
+              "id": "cfg-store",
+              "name": "stateStoreName",
+              "value": "n8n-patent-watch",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "n-config",
+      "name": "Configure Watchlist",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [180, 120]
     },
     {
       "parameters": {
@@ -56,19 +129,16 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ assignees: ['NVIDIA Corporation', 'OpenAI'], countries: ['US', 'EP', 'WO'], sort: 'new', maxPatents: 20, enrichDetails: true, onlyNew: true, stateStoreName: 'n8n-patent-watch' }) }}",
+        "jsonBody": "={{ JSON.stringify({ assignees: $json.assignees.split(',').map(s => s.trim()).filter(Boolean), countries: $json.countries.split(',').map(s => s.trim()).filter(Boolean), sort: 'new', maxPatents: $json.maxPatents, enrichDetails: true, onlyNew: true, stateStoreName: $json.stateStoreName }) }}",
         "options": {
           "timeout": 330000
         }
       },
-      "id": "p2",
-      "name": "Run Google Patents Monitor (only new)",
+      "id": "n-apify",
+      "name": "Fetch New Competitor Patents",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [
-        260,
-        0
-      ]
+      "position": [440, 120]
     },
     {
       "parameters": {
@@ -80,7 +150,7 @@
           },
           "conditions": [
             {
-              "id": "c1",
+              "id": "c-patent-only",
               "leftValue": "={{ $json.type }}",
               "rightValue": "patent",
               "operator": {
@@ -93,14 +163,50 @@
         },
         "options": {}
       },
-      "id": "p3",
-      "name": "Only patent rows",
+      "id": "n-filter",
+      "name": "Keep Only Patent Records",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2,
-      "position": [
-        520,
-        0
-      ]
+      "position": [680, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "const cfg = $('Configure Watchlist').first().json;\nconst keywords = String(cfg.highPriorityKeywords || '')\n  .split(',')\n  .map((k) => k.trim().toLowerCase())\n  .filter(Boolean);\n\nreturn items.map((item) => {\n  const p = item.json;\n  const haystack = `${p.title || ''} ${p.abstract || ''} ${p.independentClaim1 || ''}`.toLowerCase();\n  const matchedKeywords = keywords.filter((kw) => haystack.includes(kw));\n  const claimCount = Number(p.claimsCount || 0);\n  const isHighPriority = matchedKeywords.length > 0 || claimCount >= 15;\n  const patentUrl = `https://patents.google.com/patent/${p.publicationNumber}/en`;\n  const claimExcerpt = String(p.independentClaim1 || p.abstract || '').replace(/\\s+/g, ' ').slice(0, 320);\n  const cpcList = Array.isArray(p.cpcCodes) ? p.cpcCodes.slice(0, 5).join(', ') : '-';\n\n  return {\n    json: {\n      ...p,\n      priority: isHighPriority ? 'HIGH' : 'NORMAL',\n      isHighPriority,\n      matchedKeywords,\n      patentUrl,\n      cpcList,\n      claimExcerpt,\n      digestLine: `• *${p.publicationNumber}* (${p.assignee || 'Unknown'}) — ${p.title} [${p.legalStatus || 'Published'}] <${patentUrl}|View>`\n    }\n  };\n});"
+      },
+      "id": "n-score",
+      "name": "Score Patent Priority & Format Brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [920, 120]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c-priority",
+              "leftValue": "={{ $json.isHighPriority }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n-if-priority",
+      "name": "High-Priority Patent?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1160, 120]
     },
     {
       "parameters": {
@@ -108,47 +214,138 @@
         "url": "={{ $env.SLACK_WEBHOOK_URL }}",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ text: `New Patent: *${$json.publicationNumber}* (${$json.assignee || 'Unknown'})\\n*${$json.title}*\\nFiled: ${$json.filingDate || '-'} | Claims: ${$json.claimsCount ?? '-'} | Status: ${$json.legalStatus || '-'}\\n${($json.independentClaim1 || $json.abstract || '').slice(0, 300)}\\nhttps://patents.google.com/patent/${$json.publicationNumber}/en` }) }}",
+        "jsonBody": "={{ JSON.stringify({ text: `[HIGH PRIORITY PATENT] *${$json.publicationNumber}* (${$json.assignee || 'Unknown'})\\n*${$json.title}*\\nFiled: ${$json.filingDate || '-'} | Claims: ${$json.claimsCount ?? '-'} | Status: ${$json.legalStatus || '-'} | CPC: ${$json.cpcList}\\nMatched keywords: ${($json.matchedKeywords || []).join(', ') || 'High claim count'}\\n> ${$json.claimExcerpt}\\nGoogle Patents: ${$json.patentUrl}${$json.pdfUrl ? ' | PDF: ' + $json.pdfUrl : ''}` }) }}",
         "options": {}
       },
-      "id": "p4",
-      "name": "Post to Slack",
+      "id": "n-slack-high",
+      "name": "Alert Slack — High Priority",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [
-        780,
-        0
-      ]
+      "position": [1440, 20]
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "digestLine"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "n-aggregate",
+      "name": "Build Daily Digest",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [1420, 240]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `*Daily Competitor Patent Digest (${($json.digestLine || []).length} new)*\\n${($json.digestLine || []).join('\\n')}` }) }}",
+        "options": {}
+      },
+      "id": "n-slack-digest",
+      "name": "Post Daily Digest to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1680, 240]
     }
   ],
   "connections": {
-    "Daily check": {
+    "Daily Patent Watch (09:00)": {
       "main": [
         [
           {
-            "node": "Run Google Patents Monitor (only new)",
+            "node": "Configure Watchlist",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Run Google Patents Monitor (only new)": {
+    "Test Workflow Manually": {
       "main": [
         [
           {
-            "node": "Only patent rows",
+            "node": "Configure Watchlist",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Only patent rows": {
+    "Configure Watchlist": {
       "main": [
         [
           {
-            "node": "Post to Slack",
+            "node": "Fetch New Competitor Patents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch New Competitor Patents": {
+      "main": [
+        [
+          {
+            "node": "Keep Only Patent Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Only Patent Records": {
+      "main": [
+        [
+          {
+            "node": "Score Patent Priority & Format Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score Patent Priority & Format Brief": {
+      "main": [
+        [
+          {
+            "node": "High-Priority Patent?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "High-Priority Patent?": {
+      "main": [
+        [
+          {
+            "node": "Alert Slack — High Priority",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Daily Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Daily Digest": {
+      "main": [
+        [
+          {
+            "node": "Post Daily Digest to Slack",
             "type": "main",
             "index": 0
           }
