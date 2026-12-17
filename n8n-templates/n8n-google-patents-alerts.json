@@ -1,0 +1,166 @@
+{
+  "name": "Competitor patent filing alerts (Google Patents via Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Competitor Google Patents Monitor (Only New)\n\nMonitors competitor patent filings across **US, EP, and WO** daily and posts only newly published patents to Slack.\n\n### Setup\n1. Set n8n environment variables (or replace inline): `APIFY_TOKEN` and `SLACK_WEBHOOK_URL`.\n2. Edit `assignees` / `searchQueries` in **Run Google Patents Monitor**.\n3. Because `onlyNew: true` persists seen publication numbers in a named Apify KV store, days with zero new filings cost **$0** in event fees (no start fee).\n\nActor docs: https://apify.com/kesar_chen/google-patents-monitor",
+        "height": 300,
+        "width": 680,
+        "color": 4
+      },
+      "id": "sticky-overview",
+      "name": "Setup & How It Works",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -340
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "p1",
+      "name": "Daily check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/kesar_chen~google-patents-monitor/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            },
+            {
+              "name": "timeout",
+              "value": "300"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ assignees: ['NVIDIA Corporation', 'OpenAI'], countries: ['US', 'EP', 'WO'], sort: 'new', maxPatents: 20, enrichDetails: true, onlyNew: true, stateStoreName: 'n8n-patent-watch' }) }}",
+        "options": {
+          "timeout": 330000
+        }
+      },
+      "id": "p2",
+      "name": "Run Google Patents Monitor (only new)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.type }}",
+              "rightValue": "patent",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "p3",
+      "name": "Only patent rows",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `New Patent: *${$json.publicationNumber}* (${$json.assignee || 'Unknown'})\\n*${$json.title}*\\nFiled: ${$json.filingDate || '-'} | Claims: ${$json.claimsCount ?? '-'} | Status: ${$json.legalStatus || '-'}\\n${($json.independentClaim1 || $json.abstract || '').slice(0, 300)}\\nhttps://patents.google.com/patent/${$json.publicationNumber}/en` }) }}",
+        "options": {}
+      },
+      "id": "p4",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Daily check": {
+      "main": [
+        [
+          {
+            "node": "Run Google Patents Monitor (only new)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Google Patents Monitor (only new)": {
+      "main": [
+        [
+          {
+            "node": "Only patent rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only patent rows": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

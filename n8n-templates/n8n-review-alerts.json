@@ -1,0 +1,166 @@
+{
+  "name": "App review alerts (App Store / Google Play / Steam via Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## App Store / Google Play / Steam 1–2 Star Review Alerts\n\nWatches new low-rated reviews every 6 hours without hitting Apple's 500-review RSS cap or maintaining a dedupe database in n8n.\n\n### Setup\n1. Set `APIFY_TOKEN` and `SLACK_WEBHOOK_URL` in n8n.\n2. Replace `apps` / `countries` in node 2 (or swap Actor slug to `kesar_chen~google-play-reviews-scraper` / `kesar_chen~steam-reviews-scraper`).\n3. `incremental: true` outputs & bills only new reviews ($0.15/1K on App Store & Google Play, $0 review charge when nothing new).\n\nActor docs: https://apify.com/kesar_chen/app-store-reviews-scraper",
+        "height": 300,
+        "width": 680,
+        "color": 4
+      },
+      "id": "sticky-overview",
+      "name": "Setup & How It Works",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -340
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "n1",
+      "name": "Every 6 hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/kesar_chen~app-store-reviews-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            },
+            {
+              "name": "timeout",
+              "value": "300"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ apps: ['284882215'], countries: ['us','gb'], incremental: true, stateStoreName: 'n8n-review-alerts', maxRating: 2, sinceDate: '30 days' }) }}",
+        "options": {
+          "timeout": 330000
+        }
+      },
+      "id": "n2",
+      "name": "Run Apify Actor (new low-rated reviews)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.type }}",
+              "rightValue": "review",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n3",
+      "name": "Only review rows",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `${'★'.repeat($json.rating)}${'☆'.repeat(5-$json.rating)} ${$json.appName} (${$json.country.toUpperCase()}) ${$json.createdAt.slice(0,10)}\\n*${$json.title}*\\n${$json.body.slice(0,300)}${$json.developerResponse ? '\\n_replied_' : ''}` }) }}",
+        "options": {}
+      },
+      "id": "n4",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every 6 hours": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor (new low-rated reviews)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor (new low-rated reviews)": {
+      "main": [
+        [
+          {
+            "node": "Only review rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only review rows": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

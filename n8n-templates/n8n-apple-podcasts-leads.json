@@ -1,0 +1,166 @@
+{
+  "name": "Weekly podcast guesting lead finder (Apple Podcasts RSS via Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Weekly Podcast Guesting Lead Finder (Direct Host Emails)\n\nFinds active podcasts in your niche every week, extracts direct host emails from RSS, and filters out hosting-platform proxy aliases (Acast/Anchor/etc.) & podfaded shows before billing.\n\n### Setup\n1. Set n8n environment variables: `APIFY_TOKEN` and `SLACK_WEBHOOK_URL` (or swap the last node for Google Sheets / CRM).\n2. Edit `searchQueries`, `activeWithinDays`, and `minEpisodes` in node 2.\n3. `onlyNew: true` skips already-discovered shows on future runs ($0 when unchanged).\n\nActor docs: https://apify.com/kesar_chen/apple-podcasts-monitor",
+        "height": 300,
+        "width": 680,
+        "color": 4
+      },
+      "id": "sticky-overview",
+      "name": "Setup & How It Works",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -340
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "a1",
+      "name": "Weekly check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/kesar_chen~apple-podcasts-monitor/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            },
+            {
+              "name": "timeout",
+              "value": "300"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ searchQueries: ['B2B SaaS founder', 'AI engineering'], country: 'us', activeWithinDays: 45, minEpisodes: 10, requireEmail: true, excludeProxyEmails: true, maxPodcasts: 50, onlyNew: true, stateStoreName: 'n8n-podcast-leads' }) }}",
+        "options": {
+          "timeout": 330000
+        }
+      },
+      "id": "a2",
+      "name": "Find active podcasts with direct host emails",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.type }}",
+              "rightValue": "podcast",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a3",
+      "name": "Only podcast rows",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `New Podcast Lead: *${$json.title}* (${$json.primaryCategory || 'Podcast'})\\nHost: ${$json.hostName || $json.ownerName || '-'} | Email: ${$json.hostEmail}\\nEpisodes: ${$json.episodeCount ?? '-'} | Latest: ${($json.latestEpisodeAt || '').slice(0, 10)}\\n${$json.websiteUrl || $json.appleUrl || ''}` }) }}",
+        "options": {}
+      },
+      "id": "a4",
+      "name": "Send lead to Slack (or replace with Google Sheets / CRM)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly check": {
+      "main": [
+        [
+          {
+            "node": "Find active podcasts with direct host emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find active podcasts with direct host emails": {
+      "main": [
+        [
+          {
+            "node": "Only podcast rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only podcast rows": {
+      "main": [
+        [
+          {
+            "node": "Send lead to Slack (or replace with Google Sheets / CRM)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

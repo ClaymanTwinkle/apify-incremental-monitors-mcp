@@ -1,0 +1,166 @@
+{
+  "name": "SEC Form 4 open-market insider purchase alerts (EDGAR via Apify)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## SEC Form 4 Open-Market Insider Buy Alerts\n\nChecks your ticker watchlist every 4 hours, parses Form 4 XML natively to filter strictly to **Transaction Code P** (open-market purchases >= `$50k`, stripping out option grants/exercises), and posts new buys to Slack.\n\n### Setup\n1. Set `APIFY_TOKEN` and `SLACK_WEBHOOK_URL` in n8n.\n2. Edit `tickers` and `minInsiderValueUsd` in node 2.\n3. `onlyNew: true` tracks seen accession numbers so quiet runs cost **$0**.\n\nActor docs: https://apify.com/kesar_chen/sec-edgar-filings-monitor",
+        "height": 300,
+        "width": 680,
+        "color": 4
+      },
+      "id": "sticky-overview",
+      "name": "Setup & How It Works",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -340
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 4
+            }
+          ]
+        }
+      },
+      "id": "s1",
+      "name": "Every 4 hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/kesar_chen~sec-edgar-filings-monitor/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            },
+            {
+              "name": "timeout",
+              "value": "300"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ tickers: ['NVDA', 'AAPL', 'MSFT', 'META', 'TSLA'], forms: ['4'], parseForm4: true, onlyOpenMarketPurchases: true, minInsiderValueUsd: 50000, sinceDate: '7 days', onlyNew: true, stateStoreName: 'n8n-sec-form4-buys' }) }}",
+        "options": {
+          "timeout": 330000
+        }
+      },
+      "id": "s2",
+      "name": "Check new Form 4 open-market buys",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.type }}",
+              "rightValue": "filing",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "s3",
+      "name": "Only filing rows",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.SLACK_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: `SEC Form 4 Buy: *${$json.ticker || $json.companyName}* (${$json.filingDate})\\nInsider: ${$json.insider?.ownerName || '-'} (${$json.insider?.officerTitle || ($json.insider?.isDirector ? 'Director' : 'Insider')})\\nOpen-market purchase: $${Math.round($json.insider?.totalPurchaseUsd || 0).toLocaleString()}\\n${$json.filingUrl}` }) }}",
+        "options": {}
+      },
+      "id": "s4",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every 4 hours": {
+      "main": [
+        [
+          {
+            "node": "Check new Form 4 open-market buys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check new Form 4 open-market buys": {
+      "main": [
+        [
+          {
+            "node": "Only filing rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only filing rows": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
