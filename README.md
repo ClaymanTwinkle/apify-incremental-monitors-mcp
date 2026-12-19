@@ -1,10 +1,32 @@
-# Kesar Incremental Monitors — Remote MCP Server & n8n Templates
+# Kesar Incremental Monitors — Hosted REST APIs, Remote MCP & n8n Templates
 
-A unified **Remote Streamable HTTP MCP server**, **n8n 1.x workflow template collection**, and **production scraping notes** covering **19 lightweight, zero-start-fee Apify Actors** built around one rule:
+A unified collection of **Hosted REST APIs (RapidAPI & Zyla API Hub)**, **Remote Streamable HTTP MCP servers**, **n8n 1.x workflow templates**, and **production scraping notes** covering **19 lightweight, pure-HTTP data monitors**:
 
-> **Stateful `onlyNew` / `onlyChanged` tracking in named key-value stores, filter before billing, zero start fee, and `$0` event charge on quiet runs when nothing changed.**
+> **Prefer plain HTTP REST without an Apify account?** Four flagship APIs are live on **RapidAPI** and **Zyla API Hub** with instant free tiers / trials and standard JSON responses.
+>
+> **Prefer scheduled `onlyNew` / `onlyChanged` monitoring or MCP?** All 19 Actors run on Apify Store with zero start fee and **`$0` event charge on quiet runs when nothing changed**.
 
-No local install, no headless browser bloat (most run at `256–512 MB` RAM in 2–6 seconds), no API keys or logins required, and built-in Slack / Discord / Feishu webhook alerts.
+No local install, no headless browser bloat (most run at `256–512 MB` RAM in 2–6 seconds), no upstream logins required.
+
+---
+
+## Hosted REST APIs (RapidAPI & Zyla API Hub — No Apify Account Required)
+
+Call directly via standard HTTPS `GET` requests using your existing **RapidAPI** or **Zyla API Hub** key (also callable via Zyla's official MCP marketplace at `https://mcp.zylalabs.com/mcp`):
+
+| API | Endpoints & Highlights | RapidAPI Hub | Zyla API Hub |
+|---|---|---|---|
+| **App Store and Google Play Intelligence API** | App Store reviews **beyond the 500 RSS cap** (184 stores), 1–5 star histograms, developer replies, Google Play cursor-paginated reviews & live ASO keyword rankings + autocomplete | [RapidAPI](https://rapidapi.com/QitianChen/api/app-store-and-google-play-intelligence-api) (`$0` / 50 req, `$19` / 2.5k) | [Zyla](https://zylalabs.com/api-marketplace/data+%26+analytics/app+store+and+google+play+intelligence+api/17015) (8d free trial) |
+| **Apple Podcasts and Host Emails API** | Search Apple Podcasts, Top Charts & RSS feeds to extract direct host emails with automatic **Acast / Anchor / Transistor proxy-alias filtering**, `activeWithinDays` filter & Podcasting 2.0 transcripts | [RapidAPI](https://rapidapi.com/QitianChen/api/apple-podcasts-and-host-emails-api) (`$0` / 30 req, `$19` / 1k) | [Zyla](https://zylalabs.com/api-marketplace/search+%26+discovery/apple+podcasts+and+host+emails+api/17016) (8d free trial) |
+| **Chrome Web Store Extensions and Leads API** | Search extensions & extract exact active user counts, 1–5 star rating histograms, **Manifest V2 / V3** version filter, public developer emails & paginated negative/all reviews | [RapidAPI](https://rapidapi.com/QitianChen/api/chrome-web-store-extensions-and-leads-api) (`$0` / 30 req, `$19` / 1.5k, `$49` / 6k) | [Zyla](https://zylalabs.com/api-marketplace/search+%26+discovery/chrome+web+store+extensions+and+leads+api/17017) (8d free trial) |
+| **Shopify Store Catalog and Tech Stack API** | Extract Shopify store / collection / product catalogs with native currency, true `compare_at_price` discounts & stock; plus HTTP + DoH DNS tech stack detection across 115+ frameworks, analytics, CDNs & email hosts | [RapidAPI](https://rapidapi.com/QitianChen/api/shopify-store-catalog-and-tech-stack-api) (`$0` / 50 req, `$19` / 2.5k) | [Zyla](https://zylalabs.com/api-marketplace/commerce+%26+ecommerce/shopify+store+catalog+and+tech+stack+api/17018) (8d free trial) |
+
+**Example (App Store reviews beyond 500 cap via RapidAPI):**
+```bash
+curl "https://app-store-and-google-play-intelligence-api.p.rapidapi.com/v1/app-intelligence/app-store/reviews?app=310633997&country=us&limit=20&offset=600" \
+  -H "x-rapidapi-key: YOUR_RAPIDAPI_KEY" \
+  -H "x-rapidapi-host: app-store-and-google-play-intelligence-api.p.rapidapi.com"
+```
 
 ---
 

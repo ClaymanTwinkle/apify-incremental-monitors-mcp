@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kesar Incremental Monitors — Remote MCP Servers &amp; n8n Templates</title>
-  <meta name="description" content="8 focused Remote Streamable HTTP MCP servers covering 19 zero-start-fee incremental data monitors: Google Patents, SEC EDGAR Form 4, Polymarket & Kalshi, Apple Podcasts, GitHub Releases, App Store Reviews, B2B Signals, and Tech News." />
+  <title>Kesar Data APIs &amp; Incremental Monitors — RapidAPI, Zyla, Remote MCP &amp; n8n</title>
+  <meta name="description" content="Hosted REST APIs on RapidAPI & Zyla API Hub (App Store reviews beyond 500 cap, Apple Podcasts host emails, Chrome Web Store leads, Shopify & Tech Stack) plus 8 Remote MCP servers covering 19 zero-start-fee incremental monitors." />
   <style>
     :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; }
     * { box-sizing: border-box; }
@@ -26,17 +26,75 @@
     .badge img { vertical-align: middle; height: 22px; }
     code { background: #1f242c; padding: 2px 5px; border-radius: 4px; font-size: 0.85em; }
     pre { background: #090c10; border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 0.84rem; color: #c9d1d9; }
+    .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .card-icon { width: 42px; height: 42px; border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; }
+    .pill-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .pill { display: inline-block; padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px; background: #090c10; color: var(--accent); font-size: 0.84rem; font-weight: 500; }
+    .pill:hover { border-color: var(--accent); text-decoration: none; }
     footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <main>
-    <h1>Kesar Incremental Monitors — Remote MCP Servers</h1>
-    <p>8 focused Remote Streamable HTTP MCP connectors covering 19 zero-start-fee, pure-HTTP data monitors powered by Apify MCP. Stateful <code>onlyNew</code> / <code>onlyChanged</code> tracking keeps quiet runs at <strong>$0</strong>.</p>
+    <h1>Kesar Data APIs &amp; Remote MCP Monitors</h1>
+    <p>Pure-HTTP data intelligence available as <strong>Hosted REST APIs on RapidAPI &amp; Zyla API Hub</strong> (no Apify account needed) and as <strong>8 Remote Streamable HTTP MCP servers</strong> covering 19 zero-start-fee incremental monitors (<code>onlyNew</code> / <code>onlyChanged</code> keeps quiet runs at <strong>$0</strong>).</p>
     <div class="hero-links">
+      <a class="btn" href="#rest-apis">Hosted REST APIs (RapidAPI &amp; Zyla)</a>
       <a class="btn" href="https://apify.com/kesar_chen">All 19 Actors on Apify Store</a>
       <a class="btn" href="https://github.com/ClaymanTwinkle/apify-incremental-monitors-mcp">GitHub Repo &amp; n8n Templates</a>
       <a class="btn" href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ClaymanTwinkle">Official MCP Registry</a>
+    </div>
+
+    <h2 id="rest-apis">Hosted REST APIs (RapidAPI &amp; Zyla API Hub)</h2>
+    <p>Standard JSON HTTP endpoints with free tiers &amp; 8-day trials — ready for <code>curl</code>, Python, Node.js, n8n HTTP Request nodes, and Zyla MCP.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="card-head">
+          <img class="card-icon" src="./icons/app-intelligence.png" alt="App Store and Google Play Intelligence API" />
+          <h3>App Store &amp; Google Play Intelligence API</h3>
+        </div>
+        <p>Full Apple App Store review history <strong>beyond the 500 RSS cap</strong> across 184 countries, 1–5 star histograms, developer replies, Google Play cursor-paginated reviews &amp; live ASO keyword rankings with autocomplete.</p>
+        <div class="pill-links">
+          <a class="pill" href="https://rapidapi.com/QitianChen/api/app-store-and-google-play-intelligence-api">RapidAPI (Free 50/mo)</a>
+          <a class="pill" href="https://zylalabs.com/api-marketplace/data+%26+analytics/app+store+and+google+play+intelligence+api/17015">Zyla API Hub (8d Trial)</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <img class="card-icon" src="./icons/apple-podcasts.png" alt="Apple Podcasts and Host Emails API" />
+          <h3>Apple Podcasts &amp; Host Emails API</h3>
+        </div>
+        <p>Search Apple Podcasts, country Top Charts, or RSS feeds to extract direct host emails with automatic <strong>Acast / Anchor / Transistor proxy-alias filtering</strong>, activity filters &amp; Podcasting 2.0 transcript URLs.</p>
+        <div class="pill-links">
+          <a class="pill" href="https://rapidapi.com/QitianChen/api/apple-podcasts-and-host-emails-api">RapidAPI (Free 30/mo)</a>
+          <a class="pill" href="https://zylalabs.com/api-marketplace/search+%26+discovery/apple+podcasts+and+host+emails+api/17016">Zyla API Hub (8d Trial)</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <img class="card-icon" src="./icons/chrome-web-store.png" alt="Chrome Web Store Extensions and Leads API" />
+          <h3>Chrome Web Store Extensions &amp; Leads API</h3>
+        </div>
+        <p>Search Chrome Web Store extensions and pull exact active user counts, 1–5 star rating histograms, <strong>Manifest V2 / V3</strong> version filters, public developer emails &amp; paginated complaint/user reviews.</p>
+        <div class="pill-links">
+          <a class="pill" href="https://rapidapi.com/QitianChen/api/chrome-web-store-extensions-and-leads-api">RapidAPI (Free 30/mo)</a>
+          <a class="pill" href="https://zylalabs.com/api-marketplace/search+%26+discovery/chrome+web+store+extensions+and+leads+api/17017">Zyla API Hub (8d Trial)</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <img class="card-icon" src="./icons/ecommerce-tech-stack.png" alt="Shopify Store Catalog and Tech Stack API" />
+          <h3>Shopify Store Catalog &amp; Tech Stack API</h3>
+        </div>
+        <p>Extract Shopify store, collection &amp; product catalogs with native currency, true <code>compare_at_price</code> discounts &amp; stock; plus HTTP + DoH DNS tech stack fingerprinting across 115+ frameworks, analytics, CDNs &amp; email providers.</p>
+        <div class="pill-links">
+          <a class="pill" href="https://rapidapi.com/QitianChen/api/shopify-store-catalog-and-tech-stack-api">RapidAPI (Free 50/mo)</a>
+          <a class="pill" href="https://zylalabs.com/api-marketplace/commerce+%26+ecommerce/shopify+store+catalog+and+tech+stack+api/17018">Zyla API Hub (8d Trial)</a>
+        </div>
+      </article>
     </div>
 
     <h2>Remote MCP Connectors (Official MCP Registry + Glama)</h2>
