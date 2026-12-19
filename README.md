@@ -36,7 +36,22 @@ claude mcp add --transport http kesar-monitors \
 }
 ```
 
-### 2. Full 19-Actor Pinned MCP URL
+### 2. Focused Remote MCP Connectors (Official MCP Registry & Glama)
+
+Each vertical is published individually to the **Official MCP Registry** (`io.github.ClaymanTwinkle/*`) and indexed on **Glama** so clients can load only the tools they need (landing page: [claymantwinkle.github.io/apify-incremental-monitors-mcp](https://claymantwinkle.github.io/apify-incremental-monitors-mcp/)):
+
+| Connector | Registry Name | Glama Listing | Remote Endpoint |
+|---|---|---|---|
+| **Google Patents Monitor** | `io.github.ClaymanTwinkle/google-patents-monitor` | [Glama](https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/google-patents-monitor) | `https://mcp.apify.com/?tools=kesar_chen/google-patents-monitor` |
+| **SEC EDGAR & Form 4 Monitor** | `io.github.ClaymanTwinkle/sec-edgar-filings-monitor` | [Glama](https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/sec-edgar-filings-monitor) | `https://mcp.apify.com/?tools=kesar_chen/sec-edgar-filings-monitor` |
+| **Polymarket & Kalshi Tracker** | `io.github.ClaymanTwinkle/prediction-markets-tracker` | [Glama](https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/prediction-markets-tracker) | `https://mcp.apify.com/?tools=kesar_chen/prediction-markets-tracker` |
+| **Apple Podcasts & RSS Monitor** | `io.github.ClaymanTwinkle/apple-podcasts-monitor` | [Glama](https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/apple-podcasts-monitor) | `https://mcp.apify.com/?tools=kesar_chen/apple-podcasts-monitor` |
+| **GitHub Trending & Releases** | `io.github.ClaymanTwinkle/github-trending-releases-monitor` | [Glama](https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/github-trending-releases-monitor) | `https://mcp.apify.com/?tools=kesar_chen/github-trending-releases-monitor` |
+| **App Store, Play & Steam + ASO** | `io.github.ClaymanTwinkle/app-store-intelligence` | [Glama](https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/app-store-intelligence) | `https://mcp.apify.com/?tools=kesar_chen/app-store-reviews-scraper,kesar_chen/google-play-reviews-scraper,kesar_chen/steam-reviews-scraper,kesar_chen/aso-keyword-rank-tracker,kesar_chen/app-top-charts-tracker` |
+| **B2B Growth Signals** | `io.github.ClaymanTwinkle/b2b-growth-signals` | [Glama](https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/b2b-growth-signals) | `https://mcp.apify.com/?tools=kesar_chen/hiring-signals-monitor,kesar_chen/remote-jobs-monitor,kesar_chen/yc-companies-monitor,kesar_chen/website-tech-stack-detector,kesar_chen/chrome-web-store-monitor,kesar_chen/shopify-products-monitor` |
+| **Substack, HN & Google News** | `io.github.ClaymanTwinkle/tech-news-newsletters-monitor` | [Glama](https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/tech-news-newsletters-monitor) | `https://mcp.apify.com/?tools=kesar_chen/substack-newsletter-scraper,kesar_chen/hacker-news-monitor,kesar_chen/google-news-monitor` |
+
+### 3. Full 19-Actor Pinned MCP URL
 
 ```text
 https://mcp.apify.com/?tools=actors,docs,kesar_chen/google-patents-monitor,kesar_chen/sec-edgar-filings-monitor,kesar_chen/apple-podcasts-monitor,kesar_chen/github-trending-releases-monitor,kesar_chen/prediction-markets-tracker,kesar_chen/app-store-reviews-scraper,kesar_chen/google-play-reviews-scraper,kesar_chen/steam-reviews-scraper,kesar_chen/aso-keyword-rank-tracker,kesar_chen/app-top-charts-tracker,kesar_chen/hiring-signals-monitor,kesar_chen/remote-jobs-monitor,kesar_chen/yc-companies-monitor,kesar_chen/shopify-products-monitor,kesar_chen/chrome-web-store-monitor,kesar_chen/website-tech-stack-detector,kesar_chen/hacker-news-monitor,kesar_chen/substack-newsletter-scraper,kesar_chen/google-news-monitor

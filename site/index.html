@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kesar Incremental Monitors — Remote MCP Servers &amp; n8n Templates</title>
+  <meta name="description" content="8 focused Remote Streamable HTTP MCP servers covering 19 zero-start-fee incremental data monitors: Google Patents, SEC EDGAR Form 4, Polymarket & Kalshi, Apple Podcasts, GitHub Releases, App Store Reviews, B2B Signals, and Tech News." />
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    main { max-width: 960px; margin: 0 auto; padding: 40px 20px 72px; }
+    h1 { font-size: 2rem; margin: 0 0 12px; }
+    h2 { font-size: 1.35rem; margin: 36px 0 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    p { color: var(--muted); margin: 0 0 14px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 28px; }
+    .btn { display: inline-block; padding: 8px 14px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text); font-size: 0.92rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .card p { font-size: 0.9rem; margin: 0 0 10px; }
+    .endpoint { display: block; background: #090c10; border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: #c9d1d9; overflow-x: auto; white-space: nowrap; margin: 8px 0 10px; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.84rem; color: var(--muted); }
+    .badge img { vertical-align: middle; height: 22px; }
+    code { background: #1f242c; padding: 2px 5px; border-radius: 4px; font-size: 0.85em; }
+    pre { background: #090c10; border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 0.84rem; color: #c9d1d9; }
+    footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Kesar Incremental Monitors — Remote MCP Servers</h1>
+    <p>8 focused Remote Streamable HTTP MCP connectors covering 19 zero-start-fee, pure-HTTP data monitors powered by Apify MCP. Stateful <code>onlyNew</code> / <code>onlyChanged</code> tracking keeps quiet runs at <strong>$0</strong>.</p>
+    <div class="hero-links">
+      <a class="btn" href="https://apify.com/kesar_chen">All 19 Actors on Apify Store</a>
+      <a class="btn" href="https://github.com/ClaymanTwinkle/apify-incremental-monitors-mcp">GitHub Repo &amp; n8n Templates</a>
+      <a class="btn" href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ClaymanTwinkle">Official MCP Registry</a>
+    </div>
+
+    <h2>Remote MCP Connectors (Official MCP Registry + Glama)</h2>
+    <div class="grid">
+      <article class="card">
+        <h3><a href="https://apify.com/kesar_chen/google-patents-monitor">Google Patents Search &amp; Filing Monitor</a></h3>
+        <p>Search US/EP/WO patents with full nested Independent Claim 1, exact backward/forward citation counts (&gt;100), legal status, PDFs &amp; <code>onlyNew</code> alerts.</p>
+        <code class="endpoint">https://mcp.apify.com/?tools=kesar_chen/google-patents-monitor</code>
+        <div class="meta">
+          <a class="badge" href="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/google-patents-monitor"><img src="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/google-patents-monitor/badges/score.svg" alt="Google Patents Monitor Glama MCP connector" /></a>
+          <span><code>io.github.ClaymanTwinkle/google-patents-monitor</code></span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://apify.com/kesar_chen/sec-edgar-filings-monitor">SEC EDGAR Filings &amp; Form 4 Insider Monitor</a></h3>
+        <p>Monitor SEC 10-K/10-Q/8-K filings &amp; Form 4 XML open-market insider purchases (Code P/S), clean AI-ready filing text &amp; <code>onlyNew</code> alerts.</p>
+        <code class="endpoint">https://mcp.apify.com/?tools=kesar_chen/sec-edgar-filings-monitor</code>
+        <div class="meta">
+          <a class="badge" href="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/sec-edgar-filings-monitor"><img src="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/sec-edgar-filings-monitor/badges/score.svg" alt="SEC EDGAR Filings Monitor Glama MCP connector" /></a>
+          <span><code>io.github.ClaymanTwinkle/sec-edgar-filings-monitor</code></span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://apify.com/kesar_chen/prediction-markets-tracker">Polymarket &amp; Kalshi Prediction Markets Tracker</a></h3>
+        <p>Track unified Polymarket &amp; Kalshi YES/NO probabilities, spreads, 24h volume, liquidity &amp; <code>onlyChanged</code> probability-delta alerts.</p>
+        <code class="endpoint">https://mcp.apify.com/?tools=kesar_chen/prediction-markets-tracker</code>
+        <div class="meta">
+          <a class="badge" href="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/prediction-markets-tracker"><img src="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/prediction-markets-tracker/badges/score.svg" alt="Polymarket and Kalshi Tracker Glama MCP connector" /></a>
+          <span><code>io.github.ClaymanTwinkle/prediction-markets-tracker</code></span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://apify.com/kesar_chen/apple-podcasts-monitor">Apple Podcasts &amp; RSS Host Emails Monitor</a></h3>
+        <p>Extract active Apple Podcasts host emails (Acast/Anchor proxy aliases filtered), RSS metadata, Podcasting 2.0 transcripts &amp; new episodes.</p>
+        <code class="endpoint">https://mcp.apify.com/?tools=kesar_chen/apple-podcasts-monitor</code>
+        <div class="meta">
+          <a class="badge" href="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/apple-podcasts-monitor"><img src="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/apple-podcasts-monitor/badges/score.svg" alt="Apple Podcasts Monitor Glama MCP connector" /></a>
+          <span><code>io.github.ClaymanTwinkle/apple-podcasts-monitor</code></span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://apify.com/kesar_chen/github-trending-releases-monitor">GitHub Trending, Repos &amp; Releases Monitor</a></h3>
+        <p>Track daily/weekly/monthly GitHub Trending, Topics &amp; clean stable Release changelogs via Atom feeds with zero GitHub REST token quota.</p>
+        <code class="endpoint">https://mcp.apify.com/?tools=kesar_chen/github-trending-releases-monitor</code>
+        <div class="meta">
+          <a class="badge" href="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/github-trending-releases-monitor"><img src="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/github-trending-releases-monitor/badges/score.svg" alt="GitHub Trending Releases Monitor Glama MCP connector" /></a>
+          <span><code>io.github.ClaymanTwinkle/github-trending-releases-monitor</code></span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://apify.com/kesar_chen/app-store-reviews-scraper">App Store, Google Play &amp; Steam Reviews + ASO</a></h3>
+        <p>Full App Store (184 stores, no 500 RSS cap), Google Play &amp; Steam reviews, developer replies, star histograms, ASO keyword ranks &amp; top charts.</p>
+        <code class="endpoint">https://mcp.apify.com/?tools=kesar_chen/app-store-reviews-scraper,kesar_chen/google-play-reviews-scraper,kesar_chen/steam-reviews-scraper,kesar_chen/aso-keyword-rank-tracker,kesar_chen/app-top-charts-tracker</code>
+        <div class="meta">
+          <a class="badge" href="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/app-store-intelligence"><img src="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/app-store-intelligence/badges/score.svg" alt="App Store Intelligence Glama MCP connector" /></a>
+          <span><code>io.github.ClaymanTwinkle/app-store-intelligence</code></span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://apify.com/kesar_chen">B2B Hiring, Tech Stack, YC, Chrome &amp; Shopify Signals</a></h3>
+        <p>8-ATS hiring events, 7 remote job boards, YC founders &amp; jobs, 115+ website tech stacks &amp; DNS, Chrome extension emails &amp; Shopify price/restock alerts.</p>
+        <code class="endpoint">https://mcp.apify.com/?tools=kesar_chen/hiring-signals-monitor,kesar_chen/remote-jobs-monitor,kesar_chen/yc-companies-monitor,kesar_chen/website-tech-stack-detector,kesar_chen/chrome-web-store-monitor,kesar_chen/shopify-products-monitor</code>
+        <div class="meta">
+          <a class="badge" href="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/b2b-growth-signals"><img src="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/b2b-growth-signals/badges/score.svg" alt="B2B Growth Signals Glama MCP connector" /></a>
+          <span><code>io.github.ClaymanTwinkle/b2b-growth-signals</code></span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3><a href="https://apify.com/kesar_chen">Substack, Hacker News &amp; Google News Monitor</a></h3>
+        <p>Monitor Substack posts &amp; Top Paid leaderboards, Hacker News search/Who Is Hiring/top comments &amp; Google News with decoded real publisher URLs.</p>
+        <code class="endpoint">https://mcp.apify.com/?tools=kesar_chen/substack-newsletter-scraper,kesar_chen/hacker-news-monitor,kesar_chen/google-news-monitor</code>
+        <div class="meta">
+          <a class="badge" href="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/tech-news-newsletters-monitor"><img src="https://glama.ai/mcp/connectors/io.github.ClaymanTwinkle/tech-news-newsletters-monitor/badges/score.svg" alt="Tech News Newsletters Monitor Glama MCP connector" /></a>
+          <span><code>io.github.ClaymanTwinkle/tech-news-newsletters-monitor</code></span>
+        </div>
+      </article>
+    </div>
+
+    <h2>Quick Connect</h2>
+    <pre>claude mcp add --transport http google-patents \
+  "https://mcp.apify.com/?tools=kesar_chen/google-patents-monitor" \
+  --header "Authorization: Bearer YOUR_APIFY_TOKEN"</pre>
+    <p>Authentication uses Apify OAuth 2.1 or an Apify API token (<code>Authorization: Bearer &lt;APIFY_TOKEN&gt;</code>). All 19 monitors have zero start fee and work on Apify's free tier.</p>
+
+    <footer>
+      Maintained by <a href="https://github.com/ClaymanTwinkle">@ClaymanTwinkle</a> &middot; MIT License &middot; <a href="https://github.com/ClaymanTwinkle/apify-incremental-monitors-mcp/tree/main/n8n-templates">6 Ready-to-Import n8n Templates</a>
+    </footer>
+  </main>
+</body>
+</html>

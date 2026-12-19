@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ClaymanTwinkle/github-trending-releases-monitor",
+  "title": "GitHub Trending, Repos & Releases Monitor",
+  "description": "Track GitHub Trending repos, Topics & stable Release changelogs via Atom with zero API token.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/ClaymanTwinkle/apify-incremental-monitors-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://apify.com/kesar_chen/github-trending-releases-monitor",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=kesar_chen/github-trending-releases-monitor",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your Apify API token as a Bearer token (console.apify.com > Settings > API & Integrations). Runs bill to your Apify account.",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {apify_token}",
+          "variables": {
+            "apify_token": {
+              "description": "Apify API token",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
