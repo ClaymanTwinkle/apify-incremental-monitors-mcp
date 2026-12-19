@@ -1,5 +1,7 @@
 # Kesar Incremental Monitors — Hosted REST APIs, Remote MCP & n8n Templates
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-claymantwinkle-apify-incremental-monitors-mcp-f56406c7/badge.svg)](https://www.tensorblock.co/mcp/servers/github-claymantwinkle-apify-incremental-monitors-mcp-f56406c7)
+
 A unified collection of **Hosted REST APIs (RapidAPI & Zyla API Hub)**, **Remote Streamable HTTP MCP servers**, **n8n 1.x workflow templates**, and **production scraping notes** covering **19 lightweight, pure-HTTP data monitors**:
 
 > **Prefer plain HTTP REST without an Apify account?** Four flagship APIs are live on **RapidAPI** and **Zyla API Hub** with instant free tiers / trials and standard JSON responses.
