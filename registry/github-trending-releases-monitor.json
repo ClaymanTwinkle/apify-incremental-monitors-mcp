@@ -3,12 +3,21 @@
   "name": "io.github.ClaymanTwinkle/github-trending-releases-monitor",
   "title": "GitHub Trending, Repos & Releases Monitor",
   "description": "Track GitHub Trending repos, Topics & stable Release changelogs via Atom with zero API token.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repository": {
     "url": "https://github.com/ClaymanTwinkle/apify-incremental-monitors-mcp",
     "source": "github"
   },
   "websiteUrl": "https://apify.com/kesar_chen/github-trending-releases-monitor",
+  "icons": [
+    {
+      "src": "https://claymantwinkle.github.io/apify-incremental-monitors-mcp/icons/github-trending-releases.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "500x500"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
